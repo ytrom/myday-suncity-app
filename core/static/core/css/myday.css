@@ -221,7 +221,6 @@ a.btn { text-decoration: none; box-sizing: border-box; }
 .tool.active .tool-icon { background: var(--tint); color: var(--blue); }
 .tool.active .tool-sub { color: var(--grey); }
 .tool.soon { opacity: .5; border-style: dashed; }
-.tool.tool-wide { grid-column: 1 / -1; }
 
 /* Lane Marshal */
 .lane-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
