@@ -179,6 +179,8 @@ PUSH_CONTACT = env("MYDAY_PUSH_CONTACT", "myday@suncitytenpin.com.au")
 # Mission Control, which MyDay reaches on the venue network.
 EVENT_TOOLS_ENABLED = env_bool("MYDAY_EVENT_TOOLS", True)
 MC_URL = env("MYDAY_MC_URL", "http://192.168.0.253:3000")
+# Call Venue Today button (under the tool buttons): rings the venue. Shown as typed, dialled without spaces.
+VENUE_PHONE = env("MYDAY_VENUE_PHONE", "(07) 5443 2580")
 # Which membership/bowl MyDay acts for when a staff member has several.
 DEFAULT_BOWL_ID = env("MYDAY_BOWL_ID", "")
 

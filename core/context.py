@@ -49,6 +49,14 @@ class TabCounts:
         return sum(1 for n in services.messages_for(self.user, self.request.session) if n.unread)
 
 
+def _tel(number):
+    """(07) 5443 2580 -> +61754432580 for a tel: link (Australian numbers; anything else is dialled as typed)."""
+    digits = "".join(c for c in number if c.isdigit() or c == "+")
+    if digits.startswith("0") and len(digits) == 10:
+        return "+61" + digits[1:]
+    return digits
+
+
 def myday(request):
     staff = getattr(request, "staff", None)
     return {
@@ -61,6 +69,8 @@ def myday(request):
         "tools": services.lane_tools(staff),
         "manager": services.is_manager(staff),
         "event_tools": settings.EVENT_TOOLS_ENABLED,
+        "venue_phone": settings.VENUE_PHONE,
+        "venue_tel": _tel(settings.VENUE_PHONE),
         "work_page": services.has_work_page(staff),
         "version": VERSION,
         "identity_test_mode": getattr(request, "identity_test_mode", False),
