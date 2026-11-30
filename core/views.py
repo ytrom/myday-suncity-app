@@ -696,6 +696,11 @@ def _events_only(request):
 
 
 @require_GET
+def venue_today(request):
+    """Venue Today: a menu for the day's venue jobs. Empty for now; items get added here later."""
+    return _page(request, "core/venue.html", "venue")
+
+
 def event_tools(request):
     _events_only(request)
     return _page(request, "core/events.html", "events")

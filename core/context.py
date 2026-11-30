@@ -49,6 +49,7 @@ class TabCounts:
         return sum(1 for n in services.messages_for(self.user, self.request.session) if n.unread)
 
 
+
 def myday(request):
     staff = getattr(request, "staff", None)
     return {
