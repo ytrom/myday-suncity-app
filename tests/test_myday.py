@@ -315,8 +315,8 @@ class TabTests(Base):
         self.assertContains(resp, "Venue Today")
         self.assertContains(resp, 'href="/venue"')
         page = self.client.get("/venue")
-        self.assertContains(page, "Cash Handling")
-        self.assertContains(page, "/tools/cash-handling")
+        self.assertContains(page, "Nothing here yet")
+        self.assertNotContains(page, "Cash Handling")
 
     def test_roster_shows_hours_worked_including_unrostered_days(self):
         day = timezone.localdate() - timedelta(days=3)

@@ -697,10 +697,8 @@ def _events_only(request):
 
 @require_GET
 def venue_today(request):
-    """Venue Today: the day's venue jobs in one place. Cash Handling opens Mission Control's Day Cash Handling
-    page, which is on the venue network only (venue wifi)."""
-    cash_url = f"{settings.MC_URL.rstrip('/')}/tools/cash-handling"
-    return _page(request, "core/venue.html", "venue", cash_url=cash_url)
+    """Venue Today: a menu for the day's venue jobs. Empty for now; items get added here later."""
+    return _page(request, "core/venue.html", "venue")
 
 
 def event_tools(request):
