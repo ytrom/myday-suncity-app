@@ -310,12 +310,13 @@ class TabTests(Base):
         self.assertContains(resp, "Event Tools")
         self.assertNotContains(resp, "Print league sheets")
 
-    def test_call_venue_today_button_rings_the_venue(self):
+    def test_venue_today_button(self):
         resp = self.client.get("/myday")
-        self.assertContains(resp, "Call Venue Today")
-        self.assertContains(resp, 'href="tel:+61754432580"')
-        with self.settings(VENUE_PHONE=""):
-            self.assertNotContains(self.client.get("/myday"), "Call Venue Today")
+        self.assertContains(resp, "Venue Today")
+        self.assertContains(resp, 'href="/venue"')
+        page = self.client.get("/venue")
+        self.assertContains(page, "Cash Handling")
+        self.assertContains(page, "/tools/cash-handling")
 
     def test_roster_shows_hours_worked_including_unrostered_days(self):
         day = timezone.localdate() - timedelta(days=3)

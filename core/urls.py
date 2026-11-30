@@ -35,6 +35,7 @@ urlpatterns = [
     path("marshal/grid", views.marshal_grid, name="marshal_grid"),
     path("marshal/<int:lane>", views.marshal_lane, name="marshal_lane"),
     path("events", views.event_tools, name="event_tools"),
+    path("venue", views.venue_today, name="venue_today"),
     path("events/headshots", views.headshot_events, name="headshot_events"),
     path("events/headshots/photo/<str:photo_id>", views.headshot_photo, name="headshot_photo"),
     path("events/headshots/<str:code>", views.headshot_event, name="headshot_event"),
