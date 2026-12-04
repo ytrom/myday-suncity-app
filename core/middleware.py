@@ -14,7 +14,7 @@ from . import services
 
 log = logging.getLogger(__name__)
 
-OPEN_PATHS = ("/static/", "/healthz", "/manifest.webmanifest", "/sw.js")
+OPEN_PATHS = ("/static/", "/healthz", "/manifest.webmanifest", "/sw.js", "/signout")
 
 
 @lru_cache(maxsize=1)
@@ -69,6 +69,7 @@ class CloudflareIdentityMiddleware:
             return render(request, "core/denied.html", {"reason": "signin"}, status=403)
         staff = services.staff_for_email(email)
         if not staff:
+            log.info("MyDay refused %s: not an active staff email in Vensoft", email)
             return render(request, "core/denied.html", {"reason": "not_staff", "email": email}, status=403)
 
         request.staff = staff
@@ -144,3 +145,12 @@ def unlock_session(request):
     request.session["unlocked_until"] = (
         timezone.now() + timedelta(minutes=idle_minutes(request.staff))
     ).timestamp()
+
+
+def signout_url():
+    """Cloudflare Access's sign-out. The team-domain one ends the one sign-in that all the
+    sites behind Access share (MyDay, Our Second Dance...), so the next visit asks for an
+    email again instead of reusing whichever email signed in last."""
+    if settings.CF_ACCESS_TEAM_DOMAIN:
+        return f"https://{settings.CF_ACCESS_TEAM_DOMAIN}/cdn-cgi/access/logout"
+    return "/cdn-cgi/access/logout"

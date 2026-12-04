@@ -13,6 +13,6 @@
       <input type="hidden" name="pin" data-pin-value>
       {% include "core/partials/keypad.html" with light=False %}
     </form>
-    <a class="lock-foot" href="/cdn-cgi/access/logout">Not {{ staff.first_name }}? Sign out</a>
+    <a class="lock-foot" href="/signout">Not {{ staff.first_name }}? Sign out / use another email</a>
   </main>
 {% endblock %}

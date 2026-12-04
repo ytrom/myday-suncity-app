@@ -21,7 +21,7 @@ from bc.models import (
     User,
 )
 
-from .models import DetailsUpdate, EntryConfirmation, HoursConfirmation, PinAttempt, SiteCheck, StaffSetting
+from .models import DetailsUpdate, EmailAlias, EntryConfirmation, HoursConfirmation, PinAttempt, SiteCheck, StaffSetting
 from .pins import pin_matches
 
 
@@ -34,7 +34,15 @@ def today():
 def staff_for_email(email):
     if not email:
         return None
-    return User.objects.filter(email__iexact=email.strip(), is_active=True).first()
+    email = email.strip()
+    user = User.objects.filter(email__iexact=email, is_active=True).first()
+    if user:
+        return user
+    # Another email set up to open MyDay as this person (manage.py email_alias).
+    alias = EmailAlias.objects.filter(email__iexact=email).first()
+    if alias:
+        return User.objects.filter(id=alias.user_id, is_active=True).first()
+    return None
 
 
 def membership_for(user):

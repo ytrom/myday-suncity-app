@@ -58,6 +58,16 @@ class StaffSetting(models.Model):
     marshal = models.BooleanField(default=False)
 
 
+class EmailAlias(models.Model):
+    """Another email that opens MyDay as a staff member. Cloudflare Access keeps one sign-in
+    across all the sites behind it, so signing in to another site with a personal or other
+    work email can bring that email to MyDay. `manage.py email_alias` sets these."""
+
+    email = models.EmailField(unique=True)
+    user_id = models.IntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
 class HoursConfirmation(models.Model):
     """A staff member's "something's not right" note on their hours for one pay week (Friday to
     Thursday), for payroll. (Confirming is per shift: EntryConfirmation.) status is "query"."""

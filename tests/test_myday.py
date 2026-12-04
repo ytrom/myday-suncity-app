@@ -52,6 +52,27 @@ class IdentityTests(Base):
         self.assertEqual(resp.status_code, 403)
         self.assertContains(resp, "not on the staff list", status_code=403)
 
+    def test_refused_page_offers_sign_out(self):
+        with self.signed_in("morty@other.example"):
+            resp = self.client.get("/myday")
+        self.assertContains(resp, "morty@other.example", status_code=403)
+        self.assertContains(resp, 'href="/signout"', status_code=403)
+
+    def test_signout_is_open_even_when_refused(self):
+        with self.signed_in("morty@other.example"), override_settings(CF_ACCESS_TEAM_DOMAIN="team.cloudflareaccess.com"):
+            resp = self.client.get("/signout")
+        self.assertEqual(resp.status_code, 302)
+        self.assertEqual(resp["Location"], "https://team.cloudflareaccess.com/cdn-cgi/access/logout")
+        self.assertEqual(resp.cookies["CF_Authorization"]["max-age"], 0)
+
+    def test_other_email_alias_opens_myday_as_the_person(self):
+        from django.core.management import call_command
+        call_command("email_alias", "Sam@Other.example", "sam@suncitytenpin.com.au")
+        with self.signed_in("sam@other.example"):
+            resp = self.client.get("/myday")
+        self.assertEqual(resp.status_code, 302)  # to the PIN pad as Sam
+        self.assertTrue(resp["Location"].startswith("/unlock"))
+
     def test_inactive_staff_is_refused(self):
         User.objects.filter(id=self.sam.id).update(is_active=False)
         with self.signed_in():
