@@ -17,7 +17,7 @@ from myday_project.version import VERSION
 
 from . import headshots, lanes, services, webpush
 from .models import PushSubscription
-from .middleware import after_unlock_path, unlock_session
+from .middleware import after_unlock_path, signout_url, unlock_session
 
 log = logging.getLogger(__name__)
 
@@ -623,6 +623,17 @@ def _roster_rows(request, start=None, end=None):
 # --- Plumbing ----------------------------------------------------------------
 
 @require_GET
+def signout(request):
+    """Sign out / use a different email. Works even when MyDay refused the email (the page
+    is open), so someone signed in with the wrong email is never stuck. Forgets the PIN
+    unlock, clears MyDay's copy of the Cloudflare sign-in, then ends the shared Cloudflare
+    Access sign-in, so the next visit asks for an email again."""
+    request.session.flush()
+    resp = redirect(signout_url())
+    resp.delete_cookie("CF_Authorization", path="/")
+    return resp
+
+
 def healthz(request):
     if request.GET.get("db") == "1":
         try:

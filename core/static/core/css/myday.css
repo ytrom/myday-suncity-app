@@ -359,3 +359,4 @@ button.fault { padding: 0; border: 0; background: none; font: inherit; color: in
 .hs-remove { margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .btn[disabled] { opacity: .6; }
 [hidden] { display: none !important; }
+.lock .btn-wide { max-width: 320px; margin-top: 20px; }

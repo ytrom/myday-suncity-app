@@ -7,10 +7,14 @@
     <p class="lock-eyebrow">MYDAY</p>
     {% if reason == "not_staff" %}
       <h1 class="lock-title">You're not on the staff list</h1>
-      <p class="lock-sub">{{ email }} isn't an active staff email in Vensoft. Ask the office to check your email address.</p>
+      <p class="lock-sub">You're signed in as <strong>{{ email }}</strong>, which isn't an active staff email in Vensoft.</p>
+      <p class="lock-sub">If you signed in to another Sun City site with a different email, sign out here and sign in again with the email Vensoft has for you.</p>
+      <a class="btn btn-primary btn-wide" href="/signout">Sign out and use another email</a>
+      <p class="lock-sub">Still stuck? Ask the office to check your email address in Vensoft.</p>
     {% else %}
       <h1 class="lock-title">Please sign in</h1>
       <p class="lock-sub">Open MyDay at myday.suncitytenpin.com.au and sign in with your work email.</p>
+      <a class="btn btn-ghost btn-wide" href="/signout">Sign out and start again</a>
     {% endif %}
   </main>
 {% endblock %}
