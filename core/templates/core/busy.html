@@ -1,0 +1,30 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}{% if busy %}Busy{% else %}Something went wrong{% endif %}{% endblock %}
+{% block body %}
+  <main class="lock">
+    <img src="{% static 'core/img/wordmark-white.png' %}" alt="Sun City Tenpin" class="lock-logo">
+    <p class="lock-eyebrow">MYDAY</p>
+    {% if busy %}
+      <h1 class="lock-title">Vensoft is busy</h1>
+      <p class="lock-sub">MyDay can't reach the Sun City database right now. Trying again in <span data-busy-count>{{ retry }}</span> seconds…</p>
+    {% else %}
+      <h1 class="lock-title">Something went wrong</h1>
+      <p class="lock-sub">That page hit an error. It has been logged. Try again, or go back to MyDay.</p>
+    {% endif %}
+    <a class="btn btn-primary btn-wide" href="{{ path }}">Try again now</a>
+    <a class="btn btn-ghost btn-wide" href="/myday">Back to MyDay</a>
+  </main>
+  {% if busy %}
+  <script>
+    (function () {
+      var left = {{ retry }}, el = document.querySelector("[data-busy-count]");
+      var t = setInterval(function () {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) { clearInterval(t); location.reload(); }
+      }, 1000);
+    })();
+  </script>
+  {% endif %}
+{% endblock %}

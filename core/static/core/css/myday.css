@@ -197,7 +197,7 @@ a.btn { text-decoration: none; box-sizing: border-box; }
 .calls-count { margin: 10px 0 0; }
 .lane-card { padding: 12px 14px; }
 .lane-name { margin: 0 0 6px; font: 400 22px/1.2 var(--display); color: var(--navy); }
-.call { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+.call { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 0; }
 .call + .call { border-top: 1px solid var(--line); }
 .call p { margin: 0; }
 .call-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
@@ -208,15 +208,18 @@ a.btn { text-decoration: none; box-sizing: border-box; }
 .btn-breakdown { background: #FDE2E1; color: #B42318; border: 1px solid #F3A9A4; }
 .call.breakdown { margin: 0 -8px; padding: 10px 8px; border-radius: 10px; animation: breakdown-pulse 1.4s ease-in-out infinite; }
 .call.breakdown .strong { color: #B42318; }
+/* Call buttons big enough for a thumb: two across, under the call */
+.call > .call-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.call > .call-actions .btn { min-height: 56px; border-radius: 14px; font-size: 16px; padding: 0 10px; width: 100%; }
 @keyframes breakdown-pulse { 0%, 100% { background: #FFF5F4; } 50% { background: #FBC9C5; } }
 
 /* Tools: the second row of buttons under the tabs */
 .tools { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.tool { min-height: 56px; border-radius: 12px; padding: 8px 10px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); }
-.tool-icon { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.16); flex-shrink: 0; }
+.tool { min-height: 84px; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); }
+.tool-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.16); flex-shrink: 0; }
 .tool-text { display: flex; flex-direction: column; min-width: 0; }
-.tool-label { font-size: 13px; font-weight: 700; line-height: 1.15; }
-.tool-sub { font-size: 11px; color: #D6E6F5; }
+.tool-label { font-size: 15px; font-weight: 700; line-height: 1.15; }
+.tool-sub { font-size: 12px; color: #D6E6F5; }
 .tool.active { background: #fff; border-color: #fff; color: var(--navy); }
 .tool.active .tool-icon { background: var(--tint); color: var(--blue); }
 .tool.active .tool-sub { color: var(--grey); }
