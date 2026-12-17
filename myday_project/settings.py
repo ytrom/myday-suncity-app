@@ -80,6 +80,7 @@ DATABASES = {
         "USER": env("BC_DB_USER", "myday_app"),
         "PASSWORD": env("BC_DB_PASSWORD", ""),
         "CONN_MAX_AGE": 60,
+        "CONN_HEALTH_CHECKS": True,
         "OPTIONS": {"options": "-c timezone=Australia/Brisbane"},
     },
     # "lanes" = Lane Marshal's trouble calls (Suncity_Database, same server), for the Mechanic screen.
@@ -91,6 +92,7 @@ DATABASES = {
         "USER": env("LANES_DB_USER", env("BC_DB_USER", "myday_app")),
         "PASSWORD": env("LANES_DB_PASSWORD", env("BC_DB_PASSWORD", "")),
         "CONN_MAX_AGE": 60,
+        "CONN_HEALTH_CHECKS": True,
     },
 }
 DATABASE_ROUTERS = ["myday_project.routers.BowlControlRouter"]
