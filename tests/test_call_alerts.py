@@ -8,7 +8,7 @@ import jwt
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from django.test import override_settings
+from django.test import TestCase, override_settings
 
 from bc.models import Membership, User
 from core import services, webpush
@@ -148,25 +148,37 @@ class CallAlertsJobTests(Base):
     def test_rings_tech_phones_for_new_calls_only(self):
         job = Command(stdout=StringIO())
         with mock.patch("core.webpush.send", return_value=201) as send:
-            seen = job.check(None)  # calls already open when the job starts don't ring
+            seen = job.check_calls(None)  # calls already open when the job starts don't ring
             self.assertEqual(send.call_count, 0)
             self.calls.append(Call(9, "3", "Full Set", "", "front row", 2, None))
-            seen = job.check(seen)
+            seen = job.check_calls(seen)
             self.assertEqual(send.call_count, 1)  # Sam only: Jo isn't a tech
             sub, message = send.call_args[0]
             self.assertEqual(sub, self.sam_phone)
             self.assertEqual(message["title"], "Lane 3: Full Set")
             self.assertEqual(message["body"], "front row")
-            job.check(seen)
+            job.check_calls(seen)
             self.assertEqual(send.call_count, 1)  # nothing new
 
     def test_lane_database_down(self):
         job = Command(stdout=StringIO())
         with mock.patch("core.lanes.open_calls", side_effect=Exception("down")):
-            self.assertEqual(job.check({7}), {7})
+            self.assertEqual(job.check_calls({7}), {7})
 
     def test_test_alert_from_the_command_line(self):
         out = StringIO()
         with mock.patch("core.webpush.send", return_value=201):
             Command(stdout=out).handle(test="sam@suncitytenpin.com.au")
         self.assertIn("sent to 1 of 1", out.getvalue())
+
+
+class CallAlertsStartTests(TestCase):
+    def test_command_starts_past_django_checks(self):
+        """29 Dec 2026: the watch loop's method was called check(), which hid Django's own check(), so the
+        myday-alerts container crashed at every start. Starting it as manage.py does must reach the watch loop."""
+        from django.core.management import call_command
+        from core.management.commands import call_alerts
+        with mock.patch.object(call_alerts.webpush, "vapid_key"), \
+             mock.patch.object(call_alerts, "close_old_connections", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                call_command("call_alerts", skip_checks=False)  # run Django's check() as manage.py does

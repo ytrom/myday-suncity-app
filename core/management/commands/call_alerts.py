@@ -52,10 +52,10 @@ class Command(BaseCommand):
         log.info("Call alerts: watching for new lane calls every %ss", settings.CALL_ALERTS_POLL_SECONDS)
         seen = None
         while True:
-            seen = self.check(seen)
+            seen = self.check_calls(seen)
             time.sleep(settings.CALL_ALERTS_POLL_SECONDS)
 
-    def check(self, seen):
+    def check_calls(self, seen):  # not "check": that name is Django's system check and broke start-up (29 Dec)
         """One look at the open calls. Returns the ids to remember for next time."""
         close_old_connections()
         if not settings.MECHANIC_ENABLED:
