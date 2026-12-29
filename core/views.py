@@ -15,7 +15,7 @@ from django.views.decorators.http import require_GET, require_POST
 from bc.models import ShiftAssignment, TimeEntry
 from myday_project.version import VERSION
 
-from . import headshots, lanes, services, webpush
+from . import daybrief, headshots, lanes, services, webpush
 from .models import PushSubscription
 from .middleware import after_unlock_path, signout_url, unlock_session
 
@@ -708,8 +708,18 @@ def _events_only(request):
 
 @require_GET
 def venue_today(request):
-    """Venue Today: a menu for the day's venue jobs. Empty for now; items get added here later."""
-    return _page(request, "core/venue.html", "venue")
+    """Venue Today: the Day Brief for the person's job (Control, Tech or Cafe), from Mission Control.
+    ?brief= switches to another staff version."""
+    kind = request.GET.get("brief") or daybrief.kind_for(request.staff)
+    if kind not in daybrief.KINDS:
+        kind = "control"
+    brief, error = None, None
+    try:
+        brief = daybrief.fetch(kind)
+    except daybrief.BriefError as exc:
+        error = str(exc)
+    tabs = [{"kind": k, "label": daybrief.LABELS[k], "on": k == kind} for k in daybrief.KINDS]
+    return _page(request, "core/venue.html", "venue", brief=brief, error=error, tabs=tabs, label=daybrief.LABELS[kind])
 
 
 def event_tools(request):

@@ -2,6 +2,17 @@
 {% block title %}Venue Today{% endblock %}
 {% block main %}
   <section class="section tool-section" aria-label="Venue Today">
-    <div class="card"><p class="muted">Nothing here yet. Venue jobs for the day will go here.</p></div>
+    <div class="card">
+      <p style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px">
+        {% for t in tabs %}<a href="/venue?brief={{ t.kind }}" class="chip {% if t.on %}chip-good{% else %}chip-plain{% endif %}" style="padding:8px 14px;text-decoration:none"{% if t.on %} aria-current="page"{% endif %}>{{ t.label }}</a>{% endfor %}
+      </p>
+      <h2 style="margin:0 0 8px">{{ label }} Day Brief</h2>
+      {% if error %}
+        <p class="muted">{{ error }}</p>
+      {% else %}
+        <div class="day-brief" style="white-space:pre-wrap;line-height:1.45;font-size:15px">{{ brief.text }}</div>
+        {% if brief.updated %}<p class="muted" style="margin-top:12px;font-size:13px">Updated {{ brief.updated }}{% if brief.stale %}, not today's yet{% endif %}</p>{% endif %}
+      {% endif %}
+    </div>
   </section>
 {% endblock %}

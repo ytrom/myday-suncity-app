@@ -335,9 +335,28 @@ class TabTests(Base):
         resp = self.client.get("/myday")
         self.assertContains(resp, "Venue Today")
         self.assertContains(resp, 'href="/venue"')
-        page = self.client.get("/venue")
-        self.assertContains(page, "Nothing here yet")
+        from unittest import mock
+        from core import daybrief
+        with mock.patch.object(daybrief, "fetch", return_value={"text": "Control Day Brief: Tue 29 Dec\n- 10am Glasshouse, 48 ppl", "updated": "7:15am", "stale": False}) as f:
+            page = self.client.get("/venue")
+        f.assert_called_once_with("control")
+        self.assertContains(page, "Glasshouse, 48 ppl")
+        self.assertContains(page, "/venue?brief=tech")
         self.assertNotContains(page, "Cash Handling")
+
+    def test_venue_today_brief_by_role_and_switch(self):
+        from unittest import mock
+        from core import daybrief
+        Membership.objects.filter(user=self.sam).update(role="KITCHEN")
+        with mock.patch.object(daybrief, "fetch", return_value={"text": "Cafe brief", "updated": "", "stale": False}) as f:
+            self.client.get("/venue")
+            f.assert_called_with("cafe")
+            self.client.get("/venue?brief=tech")
+            f.assert_called_with("tech")
+            self.client.get("/venue?brief=me")   # Morty's own version is never asked for
+            f.assert_called_with("control")
+        with mock.patch.object(daybrief, "fetch", side_effect=daybrief.BriefError("Can't reach Mission Control right now.")):
+            self.assertContains(self.client.get("/venue"), "reach Mission Control")
 
     def test_roster_shows_hours_worked_including_unrostered_days(self):
         day = timezone.localdate() - timedelta(days=3)

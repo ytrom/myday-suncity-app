@@ -160,6 +160,8 @@ LANE_COUNT = int(env("MYDAY_LANES", "20"))
 TECH_ROLES = [r.upper() for r in env_list("MYDAY_TECH_ROLES", "TECH")]
 # Vensoft roles that get Lane Marshal (report a lane) automatically: control staff.
 MARSHAL_ROLES = [r.upper() for r in env_list("MYDAY_MARSHAL_ROLES", "VENUE")]
+# Vensoft roles that see the Cafe version of the Day Brief first on Venue Today (techs see Tech, the rest Control).
+CAFE_ROLES = [r.upper() for r in env_list("MYDAY_CAFE_ROLES", "KITCHEN,CAFE,FOOD,BAR,CHEF,COOK")]
 # Vensoft roles that get the Payroll screen (who has confirmed their hours each pay week).
 MANAGER_ROLES = [r.upper() for r in env_list("MYDAY_MANAGER_ROLES", "MANAGER")]
 # Who gets the Work page and the MyDay | Work | Calendar header on a PC (comma separated emails).
